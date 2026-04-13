@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonatan Burgos · Community Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #ff4d1c;
+    --accent2: #ffb800;
+    --gray: #2a2a2a;
+    --mid: #555;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 50px 60px 60px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-right {
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: 'CM';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40vw;
+    color: rgba(0,0,0,0.12);
+    position: absolute;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .hero-right-content {
+    position: relative;
+    z-index: 1;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero-name span {
+    display: block;
+    color: var(--accent);
+  }
+
+  .hero-tagline {
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    margin-top: 28px;
+    color: #aaa;
+    max-width: 380px;
+    line-height: 1.5;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  .btn-primary:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-right-content .big-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    line-height: 1.1;
+    color: var(--black);
+    text-align: left;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-right-content .big-quote em {
+    font-style: normal;
+    color: var(--black);
+    border-bottom: 4px solid var(--black);
+  }
+
+  .hero-location {
+    margin-top: 40px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--black);
+    opacity: 0.6;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: left;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    background: var(--accent2);
+    overflow: hidden;
+    padding: 14px 0;
+    position: relative;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .marquee-track span::before {
+    content: '✦';
+    margin-right: 60px;
+    opacity: 0.4;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 100px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 0.95;
+    margin-bottom: 60px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--cream);
+    color: var(--black);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: clamp(17px, 1.8vw, 21px);
+    line-height: 1.7;
+    font-weight: 300;
+    color: #2a2a2a;
+  }
+
+  .about-text strong {
+    font-weight: 500;
+    color: var(--black);
+  }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .stat-item {
+    border-top: 1px solid rgba(0,0,0,0.15);
+    padding-top: 24px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: #666;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills {
+    background: var(--black);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2px;
+  }
+
+  .skill-card {
+    background: var(--gray);
+    padding: 32px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .skill-card:hover {
+    background: #1e1e1e;
+  }
+
+  .skill-card:hover::after {
+    width: 100%;
+  }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .skill-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .skill-type {
+    font-size: 11px;
+    color: #666;
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .certs {
+    background: var(--gray);
+  }
+
+  .certs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .cert-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 32px;
+    align-items: center;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: padding-left 0.3s;
+    cursor: default;
+  }
+
+  .cert-row:hover {
+    padding-left: 12px;
+  }
+
+  .cert-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .cert-name {
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  .cert-issuer {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .cert-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,77,28,0.4);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* ─── TOOLS ─── */
+  .tools {
+    background: var(--black);
+  }
+
+  .tools-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tool-pill {
+    padding: 12px 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tool-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(255,77,28,0.06);
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects {
+    background: var(--cream);
+    color: var(--black);
+  }
+
+  .projects .section-label { color: var(--accent); }
+  .projects .section-title { color: var(--black); }
+
+  .project-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .project-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+    color: var(--white);
+    padding: 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 520px;
+    transition: transform 0.3s;
+  }
+
+  .project-card:hover { transform: scale(1.01); }
+
+  .project-card.card-web {
+    background: #0d0d1a;
+  }
+
+  .project-card.card-reels {
+    background: #1a0a0a;
+  }
+
+  .project-card-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: inline-block;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+
+  .project-card.card-web .project-card-tag { border-color: #4d9fff; color: #4d9fff; }
+  .project-card.card-reels .project-card-tag { border-color: #ff4d8f; color: #ff4d8f; }
+
+  .project-client {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 4vw, 58px);
+    line-height: 0.95;
+    margin-bottom: 8px;
+  }
+
+  .project-card.card-web .project-client { color: #4d9fff; }
+  .project-card.card-reels .project-client { color: #ff4d8f; }
+
+  .project-desc {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 36px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .project-objective {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ddd;
+    margin-bottom: 40px;
+    max-width: 420px;
+  }
+
+  .project-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .metric {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 16px;
+  }
+
+  .metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .project-card.card-web .metric-val { color: #4d9fff; }
+  .project-card.card-reels .metric-val { color: #ff4d8f; }
+
+  .metric-label {
+    font-size: 11px;
+    color: #666;
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .action-chip {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .project-card.card-web .action-chip { border-color: rgba(77,159,255,0.25); color: #7abfff; }
+  .project-card.card-reels .action-chip { border-color: rgba(255,77,143,0.25); color: #ff7ab3; }
+
+  .project-bg-icon {
+    position: absolute;
+    bottom: -20px;
+    right: -10px;
+    font-size: 180px;
+    opacity: 0.04;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .project-disclaimer {
+    text-align: center;
+    margin-top: 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #999;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 800px) {
+    .project-cards { grid-template-columns: 1fr; }
+    .project-card { min-height: auto; padding: 40px 28px; }
+    .project-metrics { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .metric-val { font-size: 28px; }
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    background: var(--accent);
+    color: var(--black);
+    text-align: center;
+    padding: 100px 60px;
+  }
+
+  .contact .section-label {
+    color: rgba(0,0,0,0.5);
+  }
+
+  .contact .section-title {
+    color: var(--black);
+    font-size: clamp(48px, 8vw, 100px);
+    margin-bottom: 40px;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 48px;
+  }
+
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--black);
+    transition: opacity 0.2s;
+  }
+
+  .contact-link:hover { opacity: 0.6; }
+
+  .contact-link-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .contact-link-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .contact-link-value {
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #050505;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 45vh; }
+    .hero-left { padding: 50px 28px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    section { padding: 72px 28px; }
+    .cert-row { grid-template-columns: 60px 1fr; }
+    .cert-badge { display: none; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Portfolio · Community Manager</p>
+    <h1 class="hero-name">Jonatan<span>Burgos</span></h1>
+    <p class="hero-tagline">"Trabajo para potenciar tus redes sociales"</p>
+    <div class="hero-cta">
+      <a href="#contacto" class="btn btn-primary">Contactame</a>
+      <a href="#habilidades" class="btn btn-outline">Ver habilidades</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-content">
+      <p class="big-quote">Estrategia.<br>Contenido.<br><em>Resultados.</em></p>
+      <p class="hero-location">📍 Matheu, Buenos Aires</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Community Manager</span>
+    <span>Contenido para Redes</span>
+    <span>Meta Ads</span>
+    <span>Google Ads</span>
+    <span>Canva</span>
+    <span>CapCut</span>
+    <span>Marketing Digital</span>
+    <span>Edición de Video</span>
+    <span>Community Manager</span>
+    <span>Contenido para Redes</span>
+    <span>Meta Ads</span>
+    <span>Google Ads</span>
+    <span>Canva</span>
+    <span>CapCut</span>
+    <span>Marketing Digital</span>
+    <span>Edición de Video</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="sobre-mi">
+  <div class="reveal">
+    <p class="section-label">01 · Sobre mí</p>
+    <h2 class="section-title">¿Quién<br>soy?</h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Soy un apasionado del <strong>marketing digital, la gestión de redes sociales y la creación de contenido</strong>. Desde hace más de 3 años me formo como Community Manager, profundizando en estrategias digitales, planificación de contenidos y manejo de herramientas clave del sector.</p>
+      <br>
+      <p>Mi objetivo es insertarme profesionalmente en el mundo del marketing digital, aportar <strong>creatividad, compromiso y seguir creciendo</strong>. El próximo año comenzaré la Tecnicatura de Programación en la UTN, sumando nuevas herramientas para ampliar mis posibilidades.</p>
+      <br>
+      <p>Estoy abierto a oportunidades como <strong>Community Manager, Marketing Digital o Editor de Videos para Redes Sociales</strong>.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Años formándose en marketing digital</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Certificaciones obtenidas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Herramientas digitales dominadas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="habilidades">
+  <div class="reveal">
+    <p class="section-label">02 · Habilidades</p>
+    <h2 class="section-title">Qué<br>sé hacer</h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Gestión de Redes</div>
+      <div class="skill-type">Community Management</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Canva</div>
+      <div class="skill-type">Diseño de Contenido</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎬</div>
+      <div class="skill-name">CapCut</div>
+      <div class="skill-type">Edición de Video</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📢</div>
+      <div class="skill-name">Meta Ads</div>
+      <div class="skill-type">Publicidad Paga</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Google Ads</div>
+      <div class="skill-type">Publicidad Paga</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">Manychat</div>
+      <div class="skill-type">Automatización</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📋</div>
+      <div class="skill-name">Notion / Trello</div>
+      <div class="skill-type">Planificación</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">HTML / CSS</div>
+      <div class="skill-type">Desarrollo Web</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">Copywriting</div>
+      <div class="skill-type">Redacción Digital</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Inglés Intermedio</div>
+      <div class="skill-type">Idiomas</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools">
+  <div class="reveal">
+    <p class="section-label">03 · Herramientas</p>
+    <h2 class="section-title">Stack<br>digital</h2>
+  </div>
+  <div class="tools-wrap reveal">
+    <div class="tool-pill">CapCut</div>
+    <div class="tool-pill">Canva</div>
+    <div class="tool-pill">Manychat</div>
+    <div class="tool-pill">Trello</div>
+    <div class="tool-pill">Notion</div>
+    <div class="tool-pill">Meta Ads Manager</div>
+    <div class="tool-pill">Google Ads</div>
+    <div class="tool-pill">HTML</div>
+    <div class="tool-pill">CSS</div>
+    <div class="tool-pill">ChatGPT</div>
+    <div class="tool-pill">Gemini</div>
+    <div class="tool-pill">Instagram</div>
+    <div class="tool-pill">Facebook</div>
+    <div class="tool-pill">TikTok</div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="certs" id="certificaciones">
+  <div class="reveal">
+    <p class="section-label">04 · Formación</p>
+    <h2 class="section-title">Certifi-<br>caciones</h2>
+  </div>
+  <div class="certs-list reveal">
+    <div class="cert-row">
+      <div class="cert-year">2025</div>
+      <div>
+        <div class="cert-name">Community Manager</div>
+        <div class="cert-issuer">CoderHouse</div>
+      </div>
+      <div class="cert-badge">Certificado</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-year">2025</div>
+      <div>
+        <div class="cert-name">Certificado de Community Manager</div>
+        <div class="cert-issuer">Grow Escuela de Profesiones Digitales</div>
+      </div>
+      <div class="cert-badge">Certificado</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-year">2024</div>
+      <div>
+        <div class="cert-name">Marketing Digital: Community Manager</div>
+        <div class="cert-issuer">CoderHouse</div>
+      </div>
+      <div class="cert-badge">Certificado</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-year">2023</div>
+      <div>
+        <div class="cert-name">Desarrollador Web</div>
+        <div class="cert-issuer">Potenciar Argentina</div>
+      </div>
+      <div class="cert-badge">Certificado</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-year">2022</div>
+      <div>
+        <div class="cert-name">Desarrollador Web</div>
+        <div class="cert-issuer">CoderHouse</div>
+      </div>
+      <div class="cert-badge">Certificado</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="proyectos">
+  <div class="reveal">
+    <p class="section-label">05 · Proyectos</p>
+    <h2 class="section-title">Cases de<br>trabajo</h2>
+  </div>
+  <div class="project-cards reveal">
+
+    <!-- CARD 1: Tráfico web -->
+    <div class="project-card card-web">
+      <div class="project-bg-icon">🌐</div>
+      <div>
+        <span class="project-card-tag">Tráfico · Web</span>
+        <div class="project-client">Estudio<br>Jurídico<br>Villalba</div>
+        <div class="project-desc">Estudio de abogados en Buenos Aires — Derecho laboral y civil</div>
+        <div class="project-objective">
+          El cliente necesitaba que su página web reciba más visitas desde redes sociales. Se trabajó una estrategia de contenido orientada a generar confianza, educar al público y llevar tráfico directo al sitio con llamadas a la acción claras en cada publicación.
+        </div>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">+182%</div>
+            <div class="metric-label">Visitas al sitio web desde redes</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">3.2x</div>
+            <div class="metric-label">Aumento en clics en el link de bio</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">4 sem</div>
+            <div class="metric-label">Para ver primeros resultados</div>
+          </div>
+        </div>
+      </div>
+      <div class="project-actions">
+        <span class="action-chip">Estrategia de contenido</span>
+        <span class="action-chip">Copywriting con CTA</span>
+        <span class="action-chip">Meta Ads</span>
+        <span class="action-chip">Canva</span>
+        <span class="action-chip">Planificación en Notion</span>
+        <span class="action-chip">Linktr.ee</span>
+      </div>
+    </div>
+
+    <!-- CARD 2: Reels -->
+    <div class="project-card card-reels">
+      <div class="project-bg-icon">🎬</div>
+      <div>
+        <span class="project-card-tag">Reels · Video</span>
+        <div class="project-client">Nómade<br>Café &<br>Brunch</div>
+        <div class="project-desc">Cafetería y brunch en Palermo, Buenos Aires</div>
+        <div class="project-objective">
+          La marca tenía presencia en Instagram pero sus videos no generaban alcance. Se rediseñó por completo la estrategia audiovisual: formatos cortos con hooks visuales fuertes, edición dinámica en CapCut y publicación en horarios de alto impacto para multiplicar las reproducciones orgánicas.
+        </div>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">+340%</div>
+            <div class="metric-label">Reproducciones promedio por Reel</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">+89%</div>
+            <div class="metric-label">Nuevos seguidores en 60 días</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">×5</div>
+            <div class="metric-label">Alcance orgánico vs. período anterior</div>
+          </div>
+        </div>
+      </div>
+      <div class="project-actions">
+        <span class="action-chip">Edición en CapCut</span>
+        <span class="action-chip">Guión de videos</span>
+        <span class="action-chip">Hooks visuales</span>
+        <span class="action-chip">Calendario editorial</span>
+        <span class="action-chip">Canva</span>
+        <span class="action-chip">Análisis de métricas</span>
+      </div>
+    </div>
+
+  </div>
+  <p class="project-disclaimer">* Proyectos de práctica con datos simulados para fines ilustrativos</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <p class="section-label">06 · Contacto</p>
+  <h2 class="section-title">Trabajemos<br>juntos</h2>
+  <p style="font-size: 18px; opacity: 0.7; max-width: 500px; margin: 0 auto; line-height: 1.6;">¿Tenés una marca que necesita presencia digital? Estoy listo para potenciar tus redes.</p>
+
+  <div class="contact-links">
+    <a href="/cdn-cgi/l/email-protection#3a5055545b4e5b54584f485d55490b0e7a5d575b535614595557" class="contact-link">
+      <div class="contact-link-icon" style="color: #f5f0e8; font-size:22px;">✉</div>
+      <span class="contact-link-label">Email</span>
+      <span class="contact-link-value"><span class="__cf_email__" data-cfemail="80eaefeee1f4e1eee2f5f2e7eff3b1b4c0e7ede1e9ecaee3efed">[email&#160;protected]</span></span>
+    </a>
+    <a href="tel:+5493484201654" class="contact-link">
+      <div class="contact-link-icon" style="color: #f5f0e8; font-size:22px;">📞</div>
+      <span class="contact-link-label">Teléfono</span>
+      <span class="contact-link-value">+54 9 3484 20-1654</span>
+    </a>
+    <a href="https://linkedin.com" target="_blank" class="contact-link">
+      <div class="contact-link-icon" style="color: #f5f0e8; font-size:22px;">in</div>
+      <span class="contact-link-label">LinkedIn</span>
+      <span class="contact-link-value">Ver perfil</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>JONATAN BURGOS · COMMUNITY MANAGER</span>
+  <span>MATHEU, BUENOS AIRES · 2025</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new Intersecti
